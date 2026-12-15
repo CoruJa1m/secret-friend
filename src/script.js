@@ -26,14 +26,161 @@ document.body.insertAdjacentHTML('afterbegin', simbolos
   + pata('left:42%;bottom:70px;transform:rotate(-15deg)')
   + pata('left:54%;bottom:44px;transform:rotate(20deg)'));
 
+// Faz cair vários emojis do topo da tela
+function chuva(emoji, quantidade = 25) {
+  for (let i = 0; i < quantidade; i++) {
+    const h = document.createElement('span');
+    h.className = 'coracao'; h.textContent = emoji;
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5500);
+  }
+}
+
+// Motor de quiz usado em Amor, Culinária e Gatos.
+// Cada opção é [texto, chave ou lista de chaves]; cada chave escolhida ganha 1 ponto.
+function quiz({ perguntas, resultado, carregando = 'Calculando...' }) {
+  const caixa = document.getElementById('quiz');
+  let atual, pontos;
+
+  function comecar() { atual = 0; pontos = {}; mostrar(); }
+
+  function mostrar() {
+    const p = perguntas[atual];
+    caixa.innerHTML = `<div class="card quiz">
+      <div class="progresso"><span style="width:${atual / perguntas.length * 100}%"></span></div>
+      <p class="contador">Pergunta ${atual + 1} de ${perguntas.length}</p>
+      <h3>${p.texto}</h3>
+      <div class="opcoes"></div>
+    </div>`;
+    const opcoes = caixa.querySelector('.opcoes');
+    p.opcoes.forEach(([texto, chaves]) => {
+      const b = document.createElement('button');
+      b.className = 'btn suave'; b.textContent = texto;
+      b.onclick = () => {
+        [].concat(chaves || []).forEach(k => { pontos[k] = (pontos[k] || 0) + 1; });
+        atual++;
+        atual < perguntas.length ? mostrar() : finalizar();
+      };
+      opcoes.appendChild(b);
+    });
+  }
+
+  function finalizar() {
+    caixa.innerHTML = `<div class="card quiz"><p class="saida pulsar">${carregando}</p></div>`;
+    setTimeout(() => {
+      const r = resultado(pontos);
+      caixa.innerHTML = `<div class="card quiz resultado">${r.html}
+        <br><button class="btn" data-refazer>Refazer o quiz</button></div>`;
+      caixa.querySelector('[data-refazer]').onclick = comecar;
+      if (r.depois) r.depois();
+    }, 2000);
+  }
+
+  comecar();
+}
+
+// Chave com mais pontos; em caso de empate vale a ordem da lista
+const vencedor = (pontos, ordem) => ordem.reduce((a, b) => (pontos[b] || 0) > (pontos[a] || 0) ? b : a);
+
 const paginas = {
+  amor() {
+    quiz({
+      carregando: 'Consultando as estrelas... 🔮',
+      perguntas: [
+        { texto: 'Qual seria o primeiro encontro ideal?', opcoes: [['Jantar à luz de velas'], ['Cinema com pipoca'], ['Piquenique no parque'], ['Maratona de série em casa']] },
+        { texto: 'Que mensagem você mais gosta de receber?', opcoes: [['Bom dia com coraçãozinho'], ['Meme engraçado'], ['Áudio de 5 minutos'], ['Um poema']] },
+        { texto: 'Qual qualidade é indispensável?', opcoes: [['Senso de humor'], ['Inteligência'], ['Lealdade'], ['Gostar de gatos']] },
+        { texto: 'Para onde vocês viajariam juntos?', opcoes: [['Praia'], ['Montanha com fondue'], ['Europa'], ['Disney']] },
+        { texto: 'Qual seria a música do casal?', opcoes: [['Uma bem romântica'], ['Sertanejo sofrência'], ['Pop internacional'], ['Funk, sem vergonha']] }
+      ],
+      resultado: () => ({
+        html: `<p class="contador">Seu amor secreto é...</p>
+          <h2 class="revelacao">Eduardo Bolsonaro</h2>
+          <p class="saida">💘 100% de compatibilidade 💘</p>
+          <p>Todas as respostas levaram ao mesmo lugar. Pode refazer quantas vezes quiser: o destino já decidiu. 😌</p>`,
+        depois: () => chuva('💗')
+      })
+    });
+  },
+
+  culinaria() {
+    const pratos = {
+      feijoada: { nome: 'Feijoada', emoji: '🍲', texto: 'Clássica, intensa e boa de compartilhar. Você é almoço de domingo com a família inteira.', receita: 'Feijão preto cozido com carnes de porco e linguiça, servido com arroz, couve refogada, farofa e laranja.' },
+      moqueca: { nome: 'Moqueca', emoji: '🐟', texto: 'Colorida, perfumada e com cheiro de praia. Você é leve, mas tem personalidade.', receita: 'Peixe em postas cozido em panela de barro com tomate, pimentão, cebola, leite de coco, azeite de dendê e coentro.' },
+      paodequeijo: { nome: 'Pão de queijo', emoji: '🧀', texto: 'Quentinho, acolhedor e impossível comer só um. Todo mundo gosta de você.', receita: 'Polvilho escaldado com leite e óleo, misturado com ovos e queijo meia cura ralado. Faça bolinhas e asse até dourar.' },
+      brigadeiro: { nome: 'Brigadeiro', emoji: '🍫', texto: 'Doce, festeira e a estrela de qualquer aniversário. Ninguém resiste a você.', receita: 'Leite condensado, chocolate em pó e manteiga no fogo baixo, mexendo até desgrudar da panela. Enrole e passe no granulado.' },
+      acaraje: { nome: 'Acarajé', emoji: '🌶️', texto: 'Picante, cheia de energia e com muita história. Você não passa despercebida.', receita: 'Massa de feijão-fradinho com cebola, frita no dendê e recheada com vatapá, caruru, camarão seco e pimenta.' },
+      coxinha: { nome: 'Coxinha', emoji: '🍗', texto: 'Simples, crocante por fora e macia por dentro. A rainha do lanche e da festa.', receita: 'Massa de caldo de frango com farinha, recheada com frango desfiado e requeijão, empanada e frita.' }
+    };
+    quiz({
+      carregando: 'Mexendo as panelas... 🥄',
+      perguntas: [
+        { texto: 'Qual é o seu momento favorito do dia?', opcoes: [['Almoço de domingo', 'feijoada'], ['Café da tarde', 'paodequeijo'], ['A hora da sobremesa', 'brigadeiro'], ['Lanchinho na rua', ['coxinha', 'acaraje']]] },
+        { texto: 'Escolha um lugar:', opcoes: [['Praia', ['moqueca', 'acaraje']], ['Fazenda em Minas', 'paodequeijo'], ['Boteco com os amigos', ['coxinha', 'feijoada']], ['Festa de aniversário', 'brigadeiro']] },
+        { texto: 'Quanto de pimenta você aguenta?', opcoes: [['Muita, quanto mais melhor', 'acaraje'], ['Só um pouquinho', 'moqueca'], ['Nenhuma, obrigada', ['brigadeiro', 'paodequeijo']], ['Depende do prato', ['feijoada', 'coxinha']]] },
+        { texto: 'Como você prefere comer?', opcoes: [['Prato cheio, sem pressa', 'feijoada'], ['Com as mãos', ['coxinha', 'paodequeijo']], ['De colher, direto da panela', 'brigadeiro'], ['Com vista para o mar', ['moqueca', 'acaraje']]] },
+        { texto: 'Escolha uma cor:', opcoes: [['Preto', 'feijoada'], ['Amarelo', ['paodequeijo', 'acaraje']], ['Laranja', ['moqueca', 'coxinha']], ['Marrom chocolate', 'brigadeiro']] }
+      ],
+      resultado: pontos => {
+        const p = pratos[vencedor(pontos, Object.keys(pratos))];
+        return {
+          html: `<p class="contador">O prato que combina com você é...</p>
+            <div class="emoji-grande">${p.emoji}</div>
+            <h2 class="revelacao">${p.nome}</h2>
+            <p>${p.texto}</p>
+            <details class="card"><summary>Ver a receita</summary><p>${p.receita}</p></details>`,
+          depois: () => chuva(p.emoji, 15)
+        };
+      }
+    });
+  },
+
   gatos() {
-    const sons = ['Miau!', 'Mrrrau!', 'Purrrr...', 'Miaaau!!', 'Nhaaau'];
-    const saida = document.getElementById('som');
-    document.getElementById('miar').onclick = () => {
-      saida.textContent = sons[Math.floor(Math.random() * sons.length)];
+    const gatos = {
+      tigrado: { nome: 'Tigrado cinza', cor: '#8E8E93', texto: 'Aventureira e curiosa. Você explora cada canto da casa e sempre descobre algo novo.' },
+      preto: { nome: 'Gato preto', cor: '#2B2B2E', texto: 'Misteriosa e elegante. Dá sorte para quem tem você por perto.' },
+      tricolor: { nome: 'Tricolor', cor: '#E6A15C', texto: 'Cheia de personalidade e um pouquinho temperamental. Faz o que quer, quando quer, e todo mundo ama.' },
+      laranja: { nome: 'Laranjinha', cor: '#F08A3C', texto: 'Carinhosa, comilona e um pouco desastrada. Sua especialidade é dormir no colo dos outros.' },
+      branco: { nome: 'Gato branco', cor: '#F4F1F2', texto: 'Delicada e tranquila. Gosta de um cantinho no sol e de tudo bem arrumadinho.' },
+      frajola: { nome: 'Frajola', cor: '#3A3A3D', texto: 'Brincalhona e engraçada. A palhaça da turma, sempre aprontando alguma.' }
+    };
+    quiz({
+      carregando: 'Farejando sua personalidade... 🐾',
+      perguntas: [
+        { texto: 'Num domingo de chuva, você está...', opcoes: [['Dormindo o dia inteiro', 'laranja'], ['Olhando a janela, misteriosa', 'preto'], ['Explorando a casa', 'tigrado'], ['Fazendo o que der na telha', 'tricolor']] },
+        { texto: 'Chegou visita estranha. Você...', opcoes: [['Vai cheirar e investigar', 'tigrado'], ['Se esconde embaixo da cama', 'branco'], ['Dá atenção só se quiser', 'tricolor'], ['Já sobe no colo', 'laranja']] },
+        { texto: 'Brinquedo favorito?', opcoes: [['Caixa de papelão', 'frajola'], ['Laser', 'tigrado'], ['Novelo de lã', 'branco'], ['Derrubar o copo da mesa', ['tricolor', 'frajola']]] },
+        { texto: 'Seu horário preferido?', opcoes: [['Madrugada', 'preto'], ['Bem cedo, pedindo comida', 'laranja'], ['Tarde, deitada no sol', 'branco'], ['Qualquer hora serve para bagunça', 'frajola']] },
+        { texto: 'Seus amigos te descrevem como...', opcoes: [['Misteriosa', 'preto'], ['Elegante', 'branco'], ['Engraçada', 'frajola'], ['Independente', ['tigrado', 'tricolor']]] }
+      ],
+      resultado: pontos => {
+        const g = gatos[vencedor(pontos, Object.keys(gatos))];
+        return {
+          html: `<p class="contador">O gato que é você é...</p>
+            <svg class="gato-res" width="140" height="126" style="color:${g.cor}"><use href="#gato"/></svg>
+            <h2 class="revelacao">${g.nome}</h2>
+            <p>${g.texto}</p>`,
+          depois: () => chuva('🐾', 15)
+        };
+      }
+    });
+  },
+
+  filmes() {
+    const estreia = new Date('2026-12-25T00:00');
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dias = Math.round((estreia - hoje) / 864e5);
+    document.getElementById('contagem').textContent =
+      dias > 1 ? `Faltam ${dias} dias!` : dias === 1 ? 'É amanhã!' : dias === 0 ? 'É hoje!! 🍿' : 'Esperamos que tenha gostado do filme! 🎬';
+    document.getElementById('abrir').onclick = e => {
+      e.target.hidden = true;
+      document.getElementById('ingresso').hidden = false;
+      chuva('🍿', 20);
     };
   },
+
   viagens() {
     const botoes = document.querySelectorAll('[data-filtro]');
     botoes.forEach(b => b.onclick = () => {
@@ -43,6 +190,7 @@ const paginas = {
       });
     });
   },
+
   jogos() {
     const tabuleiro = document.getElementById('tabuleiro');
     const info = document.getElementById('info');
@@ -77,34 +225,6 @@ const paginas = {
     }
     document.getElementById('reiniciar').onclick = iniciar;
     iniciar();
-  },
-  amor() {
-    const campo = document.getElementById('data');
-    const saida = document.getElementById('dias');
-    function calcular() {
-      if (!campo.value) { saida.textContent = 'Escolha uma data'; return; }
-      const dias = Math.floor((Date.now() - new Date(campo.value + 'T00:00')) / 864e5);
-      saida.textContent = dias < 0 ? 'Faltam ' + (-dias) + ' dias' : dias + ' dias juntos';
-      try { localStorage.setItem('data-amor', campo.value); } catch (e) {}
-    }
-    try { campo.value = localStorage.getItem('data-amor') || ''; } catch (e) {}
-    campo.onchange = calcular; calcular();
-    document.getElementById('chuva').onclick = () => {
-      for (let i = 0; i < 25; i++) {
-        const h = document.createElement('span');
-        h.className = 'coracao'; h.textContent = '💗';
-        h.style.left = Math.random() * 95 + 'vw';
-        h.style.animationDelay = Math.random() * 1.5 + 's';
-        document.body.appendChild(h);
-        setTimeout(() => h.remove(), 5500);
-      }
-    };
-  },
-  filmes() {
-    document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => {
-      const quero = b.classList.toggle('ativo');
-      b.textContent = quero ? 'Na minha lista' : 'Quero ver';
-    });
   }
 };
 

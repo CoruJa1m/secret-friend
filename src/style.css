@@ -24,8 +24,7 @@ h1{font-size:2rem;font-weight:500;margin:0 0 6px;text-align:center}
 
 .menu a{display:block;font-size:1.05rem;transition:transform .15s}
 
-.menu a:hover,.menu a:focus-visible{transform:translateY(-3px);border-color:var
-    (--rosa3)}
+.menu a:hover,.menu a:focus-visible{transform:translateY(-3px);border-color:var(--rosa3)}
 
 
 .menu i{display:flex;width:48px;height:48px;margin:0 auto 8px;border-radius:50%;background:var(--rosa1);color:var(--rosa4);font-size:26px;align-items:center;justify-content:center}
@@ -67,3 +66,37 @@ details.card{text-align:left}summary{cursor:pointer;font-weight:500}
 .coracao{position:fixed;top:-30px;z-index:3;font-size:24px;animation:cair 3.5s linear forwards;pointer-events:none}
 @keyframes cair{to{transform:translateY(110vh) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){.coracao{animation-duration:.01s}.menu a{transition:none}}
+
+/* Quiz */
+.quiz{text-align:center;padding:22px 18px}
+.quiz h3{font-size:1.3rem;font-weight:500;margin:8px 0 18px}
+.opcoes{display:grid;gap:10px}
+@media(min-width:620px){.opcoes{grid-template-columns:1fr 1fr}}
+.progresso{height:8px;background:var(--rosa1);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.progresso span{display:block;height:100%;background:var(--rosa3);transition:width .3s}
+.contador{margin:0;color:var(--rosa4);font-size:.95rem}
+.revelacao{font-size:2.2rem;font-weight:500;margin:6px 0;animation:surgir .6s ease-out}
+.emoji-grande{font-size:4rem;line-height:1.2;margin-top:8px;animation:surgir .6s ease-out}
+.resultado details{margin-top:14px;text-align:left}
+.gato-res{display:block;margin:10px auto 0;filter:drop-shadow(0 2px 3px rgba(114,36,62,.35));animation:surgir .6s ease-out}
+.pulsar{animation:pulsar 1s ease-in-out infinite}
+@keyframes surgir{from{transform:scale(.5);opacity:0}}
+@keyframes pulsar{50%{opacity:.4}}
+
+/* Ingresso */
+.centro{text-align:center}
+.ingresso{display:flex;background:#fff;border:2px solid var(--rosa2);border-radius:18px;overflow:hidden;animation:surgir .6s ease-out;box-shadow:0 6px 18px rgba(153,53,86,.15)}
+.ing-principal{flex:1;padding:20px 22px}
+.ing-topo{margin:0;font-size:.8rem;letter-spacing:.14em;color:var(--rosa4)}
+.ingresso h2{margin:6px 0 16px;font-size:1.8rem;font-weight:500}
+.ing-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ing-info span{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa4)}
+.ing-info b{font-weight:500;font-size:1.1rem}
+.ing-nota{margin:16px 0 0;font-size:.9rem;color:var(--rosa4)}
+.ing-canhoto{width:120px;background:var(--rosa1);border-left:3px dashed var(--rosa3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center}
+.ing-canhoto b{font-size:1.4rem;font-weight:500}
+.barras{width:70px;height:44px;background:repeating-linear-gradient(90deg,var(--texto) 0 2px,transparent 2px 4px,var(--texto) 4px 7px,transparent 7px 9px)}
+@media(max-width:480px){.ingresso{flex-direction:column}.ing-canhoto{width:auto;border-left:0;border-top:3px dashed var(--rosa3);flex-direction:row}}
+
+#tabuleiro{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){.revelacao,.emoji-grande,.gato-res,.ingresso,.pulsar{animation:none}}
