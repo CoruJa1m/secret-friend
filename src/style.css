@@ -99,4 +99,18 @@ details.card{text-align:left}summary{cursor:pointer;font-weight:500}
 @media(max-width:480px){.ingresso{flex-direction:column}.ing-canhoto{width:auto;border-left:0;border-top:3px dashed var(--rosa3);flex-direction:row}}
 
 #tabuleiro{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Ache os gatinhos */
+.cena{position:relative;border:2px solid var(--rosa2);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(153,53,86,.15)}
+.cena svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cena svg.ampliada{cursor:grab}.cena svg.ampliada:active{cursor:grabbing}
+.zoom{display:flex;gap:6px}
+.zoom button{width:42px;height:42px;border-radius:50%;border:2px solid var(--rosa2);background:rgba(255,255,255,.92);color:var(--texto);font:500 1.2rem 'Fredoka',sans-serif;cursor:pointer;line-height:1}
+.zoom button:hover{border-color:var(--rosa3)}
+.btn:disabled{opacity:.5;cursor:default}
+.marca,.marca-erro,.marca-dica{fill:none;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.marca{stroke:var(--rosa4);stroke-width:3;animation:surgir .4s ease-out}
+.marca-erro{stroke:#D9534F;stroke-width:2.5;animation:sumir .7s ease-out forwards}
+.marca-dica{stroke:#E0A800;stroke-width:3;stroke-dasharray:6 5;animation:pulsar .5s ease-in-out infinite}
+@keyframes sumir{to{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.revelacao,.emoji-grande,.gato-res,.ingresso,.pulsar{animation:none}}

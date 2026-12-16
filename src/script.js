@@ -192,6 +192,151 @@ const paginas = {
   },
 
   jogos() {
+    // Abas: alterna entre os dois jogos
+    const abas = document.querySelectorAll('[data-jogo]');
+    abas.forEach(b => b.onclick = () => {
+      abas.forEach(x => x.classList.toggle('ativo', x === b));
+      document.getElementById('esconde').hidden = b.dataset.jogo !== 'esconde';
+      document.getElementById('memoria').hidden = b.dataset.jogo !== 'memoria';
+    });
+
+    // Ache os gatinhos: cada <use class="escondido"> na cena é um gatinho
+    const NS = 'http://www.w3.org/2000/svg';
+    const cena = document.getElementById('cena');
+    const marcas = document.getElementById('marcas');
+    const achados = document.getElementById('achados');
+    const botaoDica = document.getElementById('dica');
+    const escondidos = [...cena.querySelectorAll('.escondido')].map(el => {
+      const n = a => parseFloat(el.getAttribute(a));
+      const w = n('width'), h = n('height');
+      return { x: n('x') + w / 2, y: n('y') + h / 2, r: Math.max(9, Math.max(w, h) * 0.65) };
+    });
+    const DICAS = 3;
+    let erros, dicas, inicio, fim, relogio;
+
+    // --- Zoom e movimento: mexe no viewBox do SVG ---
+    const L = 600, A = 400, ZOOM_MAX = 4;
+    let vb;
+    const aplicar = () => {
+      cena.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      cena.classList.toggle('ampliada', vb.w < L);
+    };
+    const paraCena = (cx, cy) => new DOMPoint(cx, cy).matrixTransform(cena.getScreenCTM().inverse());
+    function zoom(fator, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) {
+      const w = Math.min(L, Math.max(L / ZOOM_MAX, vb.w / fator)), h = w * A / L;
+      vb = { x: cx - (cx - vb.x) * w / vb.w, y: cy - (cy - vb.y) * h / vb.h, w, h };
+      mover(0, 0);
+    }
+    function mover(dx, dy) {
+      vb.x = Math.min(Math.max(vb.x + dx, 0), L - vb.w);
+      vb.y = Math.min(Math.max(vb.y + dy, 0), A - vb.h);
+      aplicar();
+    }
+    const verTudo = () => { vb = { x: 0, y: 0, w: L, h: A }; aplicar(); };
+    document.getElementById('zoom-mais').onclick = () => zoom(1.5);
+    document.getElementById('zoom-menos').onclick = () => zoom(1 / 1.5);
+    document.getElementById('zoom-tudo').onclick = verTudo;
+    cena.addEventListener('wheel', e => {
+      e.preventDefault();
+      const p = paraCena(e.clientX, e.clientY);
+      zoom(e.deltaY < 0 ? 1.25 : 0.8, p.x, p.y);
+    }, { passive: false });
+
+    // Um dedo/mouse: arrasta (ou toca, se quase não se mexeu). Dois dedos: pinça.
+    const dedos = new Map();
+    let arrastou = false, origem, pinca;
+    const distancia = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    cena.addEventListener('pointerdown', e => {
+      try { cena.setPointerCapture(e.pointerId); } catch { /* ponteiro já liberado */ }
+      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dedos.size === 1) { arrastou = false; origem = { x: e.clientX, y: e.clientY }; }
+      else { arrastou = true; pinca = distancia(); }
+    });
+    cena.addEventListener('pointermove', e => {
+      const antes = dedos.get(e.pointerId);
+      if (!antes) return;
+      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dedos.size === 2) {
+        const d = distancia(), [a, b] = [...dedos.values()];
+        const c = paraCena((a.x + b.x) / 2, (a.y + b.y) / 2);
+        zoom(d / pinca, c.x, c.y); pinca = d;
+        return;
+      }
+      if (Math.hypot(e.clientX - origem.x, e.clientY - origem.y) > 6) arrastou = true;
+      if (arrastou) {
+        const escala = vb.w / cena.getBoundingClientRect().width;
+        mover((antes.x - e.clientX) * escala, (antes.y - e.clientY) * escala);
+      }
+    });
+    const soltar = e => {
+      if (!dedos.has(e.pointerId)) return;
+      if (e.type === 'pointerup' && dedos.size === 1 && !arrastou) tocar(paraCena(e.clientX, e.clientY));
+      dedos.delete(e.pointerId);
+    };
+    cena.addEventListener('pointerup', soltar);
+    cena.addEventListener('pointercancel', soltar);
+
+    // --- Jogo ---
+    function circulo(g, classe, r) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', g.x); c.setAttribute('cy', g.y); c.setAttribute('r', r);
+      c.setAttribute('class', classe);
+      c.setAttribute('vector-effect', 'non-scaling-stroke');
+      marcas.appendChild(c);
+      return c;
+    }
+    const tempo = () => {
+      const s = Math.floor(((fim || Date.now()) - inicio) / 1000);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    };
+    function placar() {
+      const total = escondidos.filter(g => g.achado).length;
+      achados.textContent = total === escondidos.length
+        ? `Achou todos em ${tempo()} com ${erros} ${erros === 1 ? 'erro' : 'erros'}! 🎉`
+        : `${total} de ${escondidos.length} · Erros: ${erros} · ⏱ ${tempo()}`;
+      botaoDica.textContent = `💡 Dica (${dicas})`;
+      botaoDica.disabled = dicas === 0 || total === escondidos.length;
+      return total;
+    }
+    function recomecar() {
+      erros = 0; dicas = DICAS; inicio = Date.now(); fim = null;
+      marcas.innerHTML = '';
+      escondidos.forEach(g => g.achado = false);
+      verTudo(); placar();
+      clearInterval(relogio);
+      relogio = setInterval(placar, 1000);
+    }
+    function tocar(p) {
+      if (fim) return;
+      const g = escondidos.find(g => !g.achado && Math.hypot(g.x - p.x, g.y - p.y) <= g.r);
+      if (g) {
+        g.achado = true;
+        circulo(g, 'marca', g.r + 2);
+        if (escondidos.every(g => g.achado)) {
+          fim = Date.now(); clearInterval(relogio);
+          chuva('🐱', 30);
+        }
+      } else {
+        erros++;
+        const x = circulo(p, 'marca-erro', 6);
+        setTimeout(() => x.remove(), 700);
+      }
+      placar();
+    }
+    // A dica mostra só a região (não o lugar exato) de um gatinho que falta
+    botaoDica.onclick = () => {
+      const faltam = escondidos.filter(g => !g.achado);
+      if (!faltam.length || !dicas || marcas.querySelector('.marca-dica')) return;
+      const g = faltam[Math.floor(Math.random() * faltam.length)];
+      const ang = Math.random() * Math.PI * 2;
+      dicas--; verTudo(); placar();
+      const d = circulo({ x: g.x + Math.cos(ang) * 18, y: g.y + Math.sin(ang) * 18 }, 'marca-dica', 45);
+      setTimeout(() => d.remove(), 2500);
+    };
+    document.getElementById('recomecar').onclick = recomecar;
+    recomecar();
+
+    // Jogo da memória
     const tabuleiro = document.getElementById('tabuleiro');
     const info = document.getElementById('info');
     const faces = ['🐱', '🐟', '🎀', '🍓', '🌸', '⭐'];
