@@ -26,6 +26,13 @@ document.body.insertAdjacentHTML('afterbegin', simbolos
   + pata('left:42%;bottom:70px;transform:rotate(-15deg)')
   + pata('left:54%;bottom:44px;transform:rotate(20deg)'));
 
+// Arquivos e links do presente: troque aqui quando estiverem prontos
+const ARQUIVOS = {
+  comidas: '../assets/comidas-do-brasil.pdf',
+  edits: '../assets/edits.zip',
+  canva: '' // cole aqui o link da página do Canva para pintar gatos
+};
+
 // Faz cair vários emojis do topo da tela
 function chuva(emoji, quantidade = 25) {
   for (let i = 0; i < quantidade; i++) {
@@ -81,13 +88,10 @@ function quiz({ perguntas, resultado, carregando = 'Calculando...' }) {
   comecar();
 }
 
-// Chave com mais pontos; em caso de empate vale a ordem da lista
-const vencedor = (pontos, ordem) => ordem.reduce((a, b) => (pontos[b] || 0) > (pontos[a] || 0) ? b : a);
-
 const paginas = {
   amor() {
     quiz({
-      carregando: 'Consultando as estrelas... 🔮',
+      carregando: 'Calculando...',
       perguntas: [
         { texto: 'Qual seria o primeiro encontro ideal?', opcoes: [['Jantar à luz de velas'], ['Cinema com pipoca'], ['Piquenique no parque'], ['Maratona de série em casa']] },
         { texto: 'Que mensagem você mais gosta de receber?', opcoes: [['Bom dia com coraçãozinho'], ['Meme engraçado'], ['Áudio de 5 minutos'], ['Um poema']] },
@@ -98,74 +102,163 @@ const paginas = {
       resultado: () => ({
         html: `<p class="contador">Seu amor secreto é...</p>
           <h2 class="revelacao">Eduardo Bolsonaro</h2>
-          <p class="saida">💘 100% de compatibilidade 💘</p>
-          <p>Todas as respostas levaram ao mesmo lugar. Pode refazer quantas vezes quiser: o destino já decidiu. 😌</p>`,
+          <p class="saida">100% de compatibilidade</p>
+          <p>Todas as respostas levaram ao mesmo lugar. Pode refazer quantas vezes quiser: o resultado vai ser o mesmo.</p>
+          <a class="btn" href="${ARQUIVOS.edits}" download>Baixar os edits</a><br>`,
         depois: () => chuva('💗')
       })
     });
   },
 
   culinaria() {
-    const pratos = {
-      feijoada: { nome: 'Feijoada', emoji: '🍲', texto: 'Clássica, intensa e boa de compartilhar. Você é almoço de domingo com a família inteira.', receita: 'Feijão preto cozido com carnes de porco e linguiça, servido com arroz, couve refogada, farofa e laranja.' },
-      moqueca: { nome: 'Moqueca', emoji: '🐟', texto: 'Colorida, perfumada e com cheiro de praia. Você é leve, mas tem personalidade.', receita: 'Peixe em postas cozido em panela de barro com tomate, pimentão, cebola, leite de coco, azeite de dendê e coentro.' },
-      paodequeijo: { nome: 'Pão de queijo', emoji: '🧀', texto: 'Quentinho, acolhedor e impossível comer só um. Todo mundo gosta de você.', receita: 'Polvilho escaldado com leite e óleo, misturado com ovos e queijo meia cura ralado. Faça bolinhas e asse até dourar.' },
-      brigadeiro: { nome: 'Brigadeiro', emoji: '🍫', texto: 'Doce, festeira e a estrela de qualquer aniversário. Ninguém resiste a você.', receita: 'Leite condensado, chocolate em pó e manteiga no fogo baixo, mexendo até desgrudar da panela. Enrole e passe no granulado.' },
-      acaraje: { nome: 'Acarajé', emoji: '🌶️', texto: 'Picante, cheia de energia e com muita história. Você não passa despercebida.', receita: 'Massa de feijão-fradinho com cebola, frita no dendê e recheada com vatapá, caruru, camarão seco e pimenta.' },
-      coxinha: { nome: 'Coxinha', emoji: '🍗', texto: 'Simples, crocante por fora e macia por dentro. A rainha do lanche e da festa.', receita: 'Massa de caldo de frango com farinha, recheada com frango desfiado e requeijão, empanada e frita.' }
-    };
+    // Cada comida tem 3 características; vence a que bater com mais respostas
+    const comidas = [
+      { nome: 'Feijoada', emoji: '🍲', tags: ['salgado', 'quente', 'caprichado'], texto: 'Bem servida, quentinha e com tudo que tem direito: arroz, couve, farofa e laranja.' },
+      { nome: 'Pão de queijo', emoji: '🧀', tags: ['salgado', 'quente', 'leve'], texto: 'Saindo do forno, crocante por fora e puxa-puxa por dentro. Perfeito com um cafezinho.' },
+      { nome: 'Salpicão', emoji: '🥗', tags: ['salgado', 'gelado', 'caprichado'], texto: 'Frango desfiado, legumes, maionese e muita batata palha por cima. Geladinho e caprichado.' },
+      { nome: 'Sanduíche natural', emoji: '🥪', tags: ['salgado', 'gelado', 'leve'], texto: 'Pão macio, frango com cenoura e requeijão. Leve, fresquinho e prático.' },
+      { nome: 'Bolo de cenoura com chocolate', emoji: '🍰', tags: ['doce', 'quente', 'caprichado'], texto: 'Fofinho, morno e com aquela cobertura de chocolate que escorre. Café da tarde completo.' },
+      { nome: 'Brigadeiro de colher', emoji: '🍫', tags: ['doce', 'quente', 'leve'], texto: 'Direto da panela, ainda quentinho, de colher mesmo. Sem culpa nenhuma.' },
+      { nome: 'Pudim de leite', emoji: '🍮', tags: ['doce', 'gelado', 'caprichado'], texto: 'Lisinho, geladinho e com bastante calda de caramelo. Clássico de almoço de domingo.' },
+      { nome: 'Açaí na tigela', emoji: '🍇', tags: ['doce', 'gelado', 'leve'], texto: 'Bem gelado, com banana, granola e leite condensado. Refrescante do jeito que você quer.' }
+    ];
     quiz({
-      carregando: 'Mexendo as panelas... 🥄',
+      carregando: 'Escolhendo...',
       perguntas: [
-        { texto: 'Qual é o seu momento favorito do dia?', opcoes: [['Almoço de domingo', 'feijoada'], ['Café da tarde', 'paodequeijo'], ['A hora da sobremesa', 'brigadeiro'], ['Lanchinho na rua', ['coxinha', 'acaraje']]] },
-        { texto: 'Escolha um lugar:', opcoes: [['Praia', ['moqueca', 'acaraje']], ['Fazenda em Minas', 'paodequeijo'], ['Boteco com os amigos', ['coxinha', 'feijoada']], ['Festa de aniversário', 'brigadeiro']] },
-        { texto: 'Quanto de pimenta você aguenta?', opcoes: [['Muita, quanto mais melhor', 'acaraje'], ['Só um pouquinho', 'moqueca'], ['Nenhuma, obrigada', ['brigadeiro', 'paodequeijo']], ['Depende do prato', ['feijoada', 'coxinha']]] },
-        { texto: 'Como você prefere comer?', opcoes: [['Prato cheio, sem pressa', 'feijoada'], ['Com as mãos', ['coxinha', 'paodequeijo']], ['De colher, direto da panela', 'brigadeiro'], ['Com vista para o mar', ['moqueca', 'acaraje']]] },
-        { texto: 'Escolha uma cor:', opcoes: [['Preto', 'feijoada'], ['Amarelo', ['paodequeijo', 'acaraje']], ['Laranja', ['moqueca', 'coxinha']], ['Marrom chocolate', 'brigadeiro']] }
+        { texto: 'Você está com vontade de algo...', opcoes: [['Salgado', 'salgado'], ['Doce', 'doce']] },
+        { texto: 'Quente ou gelado?', opcoes: [['Quente', 'quente'], ['Gelado', 'gelado']] },
+        { texto: 'Quanta fome?', opcoes: [['Pouca, algo leve', 'leve'], ['Muita', 'caprichado']] }
       ],
       resultado: pontos => {
-        const p = pratos[vencedor(pontos, Object.keys(pratos))];
+        const placar = c => c.tags.reduce((t, k) => t + (pontos[k] || 0), 0);
+        const c = comidas.reduce((a, b) => placar(b) > placar(a) ? b : a);
         return {
-          html: `<p class="contador">O prato que combina com você é...</p>
-            <div class="emoji-grande">${p.emoji}</div>
-            <h2 class="revelacao">${p.nome}</h2>
-            <p>${p.texto}</p>
-            <details class="card"><summary>Ver a receita</summary><p>${p.receita}</p></details>`,
-          depois: () => chuva(p.emoji, 15)
+          html: `<p class="contador">Você está com vontade de...</p>
+            <h2 class="revelacao">${c.nome}</h2>
+            <p>${c.texto}</p>
+            <a class="btn" href="${ARQUIVOS.comidas}" download>Baixar PDF de comidas dos estados</a><br>`,
+          depois: () => chuva(c.emoji, 15)
         };
       }
     });
   },
 
   gatos() {
-    const gatos = {
-      tigrado: { nome: 'Tigrado cinza', cor: '#8E8E93', texto: 'Aventureira e curiosa. Você explora cada canto da casa e sempre descobre algo novo.' },
-      preto: { nome: 'Gato preto', cor: '#2B2B2E', texto: 'Misteriosa e elegante. Dá sorte para quem tem você por perto.' },
-      tricolor: { nome: 'Tricolor', cor: '#E6A15C', texto: 'Cheia de personalidade e um pouquinho temperamental. Faz o que quer, quando quer, e todo mundo ama.' },
-      laranja: { nome: 'Laranjinha', cor: '#F08A3C', texto: 'Carinhosa, comilona e um pouco desastrada. Sua especialidade é dormir no colo dos outros.' },
-      branco: { nome: 'Gato branco', cor: '#F4F1F2', texto: 'Delicada e tranquila. Gosta de um cantinho no sol e de tudo bem arrumadinho.' },
-      frajola: { nome: 'Frajola', cor: '#3A3A3D', texto: 'Brincalhona e engraçada. A palhaça da turma, sempre aprontando alguma.' }
-    };
-    quiz({
-      carregando: 'Farejando sua personalidade... 🐾',
-      perguntas: [
-        { texto: 'Num domingo de chuva, você está...', opcoes: [['Dormindo o dia inteiro', 'laranja'], ['Olhando a janela, misteriosa', 'preto'], ['Explorando a casa', 'tigrado'], ['Fazendo o que der na telha', 'tricolor']] },
-        { texto: 'Chegou visita estranha. Você...', opcoes: [['Vai cheirar e investigar', 'tigrado'], ['Se esconde embaixo da cama', 'branco'], ['Dá atenção só se quiser', 'tricolor'], ['Já sobe no colo', 'laranja']] },
-        { texto: 'Brinquedo favorito?', opcoes: [['Caixa de papelão', 'frajola'], ['Laser', 'tigrado'], ['Novelo de lã', 'branco'], ['Derrubar o copo da mesa', ['tricolor', 'frajola']]] },
-        { texto: 'Seu horário preferido?', opcoes: [['Madrugada', 'preto'], ['Bem cedo, pedindo comida', 'laranja'], ['Tarde, deitada no sol', 'branco'], ['Qualquer hora serve para bagunça', 'frajola']] },
-        { texto: 'Seus amigos te descrevem como...', opcoes: [['Misteriosa', 'preto'], ['Elegante', 'branco'], ['Engraçada', 'frajola'], ['Independente', ['tigrado', 'tricolor']]] }
-      ],
-      resultado: pontos => {
-        const g = gatos[vencedor(pontos, Object.keys(gatos))];
-        return {
-          html: `<p class="contador">O gato que é você é...</p>
-            <svg class="gato-res" width="140" height="126" style="color:${g.cor}"><use href="#gato"/></svg>
-            <h2 class="revelacao">${g.nome}</h2>
-            <p>${g.texto}</p>`,
-          depois: () => chuva('🐾', 15)
-        };
+    const caixa = document.getElementById('quiz');
+    // Mostra uma pergunta; cada opção é [texto, ação]
+    function tela(titulo, opcoes, aviso = '') {
+      caixa.innerHTML = `<div class="card quiz"><h3>${titulo}</h3><div class="opcoes"></div>
+        <p class="saida">${aviso}</p></div>`;
+      opcoes.forEach(([texto, acao]) => {
+        const b = document.createElement('button');
+        b.className = 'btn suave'; b.textContent = texto; b.onclick = acao;
+        caixa.querySelector('.opcoes').appendChild(b);
+      });
+    }
+    const p1 = aviso => tela('Você gosta de gatos?', [
+      ['Sim', () => p2()],
+      ['Não', () => p1('Resposta errada, tenta de novo')]
+    ], aviso);
+    const p2 = aviso => tela('Gostaaaaa mtttT???????', [
+      ['SIMMMMM', liberar],
+      ['Só um pouquinho', () => p2('Pensa melhor')]
+    ], aviso);
+    function liberar() {
+      const link = ARQUIVOS.canva
+        ? `<a class="btn" href="${ARQUIVOS.canva}" target="_blank" rel="noopener">Pintar gatinhos</a>`
+        : `<button class="btn" disabled>Pintar gatinhos (em breve)</button>`;
+      caixa.innerHTML = `<div class="card quiz resultado">
+        <svg class="gato-res" width="140" height="126" style="color:#F0997B"><use href="#gato"/></svg>
+        <h2 class="revelacao">Eu sabia</h2>
+        <p>Agora pode pintar uns gatos:</p>${link}</div>`;
+      chuva('🐾', 20);
+    }
+    p1();
+  },
+
+  jogos() {
+    const capa = id => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/header.jpg`;
+    const jogos = [
+      {
+        nome: 'Hollow Knight', img: capa(367520), ficha: 'Team Cherry · 2017',
+        fatos: [
+          'Foi feito por um estúdio minúsculo de Adelaide, na Austrália: a Team Cherry tinha só três pessoas no núcleo da equipe.',
+          'Ele nasceu de um protótipo feito numa game jam, chamado Hungry Knight.',
+          'O desenvolvimento foi bancado por um Kickstarter em 2014, que pedia cerca de 35 mil dólares australianos.',
+          'Os personagens não falam nenhuma língua de verdade: as vozes são uma língua inventada, cheia de sons e resmungos.',
+          'A trilha sonora é do compositor Christopher Larkin, que também fez a de Silksong.',
+          'Silksong começou como uma DLC com a Hornet de protagonista, cresceu tanto que virou um jogo inteiro e só saiu em setembro de 2025.'
+        ]
+      },
+      {
+        nome: 'Bloons TD 6', img: capa(960090), ficha: 'Ninja Kiwi · 2018',
+        fatos: [
+          'A Ninja Kiwi é da Nova Zelândia, e "kiwi" é o apelido dos neozelandeses.',
+          'O primeiro Bloons, de 2007, nem era tower defense: era um jogo de mirar e jogar dardos nos balões.',
+          'MOAB é sigla de "Massive Ornary Air Blimp", e o BAD é o "Big Airship of Doom".',
+          'Os heróis, como o Quincy, foram uma das grandes novidades do BTD6 em relação aos jogos anteriores.',
+          'A série toda gira em torno de macacos estourando balões, uma ideia que já tem mais de 15 anos.'
+        ]
+      },
+      {
+        nome: 'Lethal Company', img: capa(1966720), ficha: 'Zeekerss · 2023',
+        fatos: [
+          'Foi feito praticamente por uma pessoa só, o desenvolvedor conhecido como Zeekerss.',
+          'Saiu em acesso antecipado em outubro de 2023 e vendeu milhões de cópias em poucos meses, quase sem marketing.',
+          'O chat de voz por proximidade é um dos segredos do sucesso: quando um amigo morre, você para de ouvir ele.',
+          'O visual meio "PS1" é proposital e ajuda a deixar tudo mais assustador.',
+          'O Hoarding Bug virou meme com o seu "Yippee!" e acabou ficando querido pela comunidade, mesmo sendo um monstro.'
+        ]
+      },
+      {
+        nome: 'DEVOUR', img: capa(1274570), ficha: 'Straight Back Games · 2021',
+        fatos: [
+          'É um terror cooperativo para até 4 pessoas, em que vocês são membros de uma seita tentando deter o líder possuído.',
+          'No primeiro mapa, a Fazenda, a vilã é a Anna, possuída pelo demônio Azazel.',
+          'Para vencer, é preciso queimar bodes num altar enquanto a Anna fica cada vez mais rápida e agressiva.',
+          'Ficou famoso por causa de streamers e youtubers jogando com os amigos e gritando juntos.'
+        ]
+      },
+      {
+        nome: 'Life is Strange', img: capa(319630), ficha: 'Dontnod · 2015',
+        fatos: [
+          'Foi feito pela Dontnod, um estúdio de Paris, e publicado pela Square Enix.',
+          'Saiu em 5 episódios ao longo de 2015, como uma série de TV.',
+          'A borboleta azul do começo é uma referência ao "efeito borboleta": pequenas escolhas, grandes consequências.',
+          'A história se passa em Arcadia Bay, uma cidadezinha fictícia do Oregon, nos Estados Unidos.',
+          'A música "Obstacles", da banda francesa Syd Matters, virou praticamente o hino do jogo.'
+        ]
+      },
+      {
+        nome: 'Detroit: Become Human', img: capa(1222140), ficha: 'Quantic Dream · 2018',
+        fatos: [
+          'Tudo começou com "Kara", uma demo técnica de 2012, e a mesma atriz, Valorie Curry, voltou para interpretar a Kara no jogo.',
+          'A história se passa em Detroit, no ano de 2038.',
+          'Segundo o estúdio, o roteiro passou de 2 mil páginas, por causa de todas as ramificações.',
+          'Os fluxogramas no fim de cada capítulo mostram tudo o que poderia ter acontecido com outras escolhas.',
+          'A Chloe, a androide do menu principal, reage ao seu progresso e, no fim, pode pedir para ser libertada.',
+          'Foi exclusivo de PlayStation 4 no lançamento e só chegou ao PC no fim de 2019.'
+        ]
       }
+    ];
+    const abas = document.getElementById('abas-jogos');
+    const caixa = document.getElementById('jogo');
+    function mostrar(j) {
+      [...abas.children].forEach(b => b.classList.toggle('ativo', b.textContent === j.nome));
+      caixa.innerHTML = `<div class="card jogo-card">
+        <img class="capa" src="${j.img}" alt="${j.nome}">
+        <h2>${j.nome}</h2>
+        <p class="contador">${j.ficha}</p>
+        <ol class="fatos">${j.fatos.map(f => `<li>${f}</li>`).join('')}</ol>
+      </div>`;
+    }
+    jogos.forEach(j => {
+      const b = document.createElement('button');
+      b.className = 'btn suave'; b.textContent = j.nome;
+      b.onclick = () => mostrar(j);
+      abas.appendChild(b);
     });
+    mostrar(jogos[0]);
   },
 
   filmes() {
@@ -189,187 +282,6 @@ const paginas = {
         c.hidden = b.dataset.filtro !== 'todos' && c.dataset.cont !== b.dataset.filtro;
       });
     });
-  },
-
-  jogos() {
-    // Abas: alterna entre os dois jogos
-    const abas = document.querySelectorAll('[data-jogo]');
-    abas.forEach(b => b.onclick = () => {
-      abas.forEach(x => x.classList.toggle('ativo', x === b));
-      document.getElementById('esconde').hidden = b.dataset.jogo !== 'esconde';
-      document.getElementById('memoria').hidden = b.dataset.jogo !== 'memoria';
-    });
-
-    // Ache os gatinhos: cada <use class="escondido"> na cena é um gatinho
-    const NS = 'http://www.w3.org/2000/svg';
-    const cena = document.getElementById('cena');
-    const marcas = document.getElementById('marcas');
-    const achados = document.getElementById('achados');
-    const botaoDica = document.getElementById('dica');
-    const escondidos = [...cena.querySelectorAll('.escondido')].map(el => {
-      const n = a => parseFloat(el.getAttribute(a));
-      const w = n('width'), h = n('height');
-      return { x: n('x') + w / 2, y: n('y') + h / 2, r: Math.max(9, Math.max(w, h) * 0.65) };
-    });
-    const DICAS = 3;
-    let erros, dicas, inicio, fim, relogio;
-
-    // --- Zoom e movimento: mexe no viewBox do SVG ---
-    const L = 600, A = 400, ZOOM_MAX = 4;
-    let vb;
-    const aplicar = () => {
-      cena.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-      cena.classList.toggle('ampliada', vb.w < L);
-    };
-    const paraCena = (cx, cy) => new DOMPoint(cx, cy).matrixTransform(cena.getScreenCTM().inverse());
-    function zoom(fator, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) {
-      const w = Math.min(L, Math.max(L / ZOOM_MAX, vb.w / fator)), h = w * A / L;
-      vb = { x: cx - (cx - vb.x) * w / vb.w, y: cy - (cy - vb.y) * h / vb.h, w, h };
-      mover(0, 0);
-    }
-    function mover(dx, dy) {
-      vb.x = Math.min(Math.max(vb.x + dx, 0), L - vb.w);
-      vb.y = Math.min(Math.max(vb.y + dy, 0), A - vb.h);
-      aplicar();
-    }
-    const verTudo = () => { vb = { x: 0, y: 0, w: L, h: A }; aplicar(); };
-    document.getElementById('zoom-mais').onclick = () => zoom(1.5);
-    document.getElementById('zoom-menos').onclick = () => zoom(1 / 1.5);
-    document.getElementById('zoom-tudo').onclick = verTudo;
-    cena.addEventListener('wheel', e => {
-      e.preventDefault();
-      const p = paraCena(e.clientX, e.clientY);
-      zoom(e.deltaY < 0 ? 1.25 : 0.8, p.x, p.y);
-    }, { passive: false });
-
-    // Um dedo/mouse: arrasta (ou toca, se quase não se mexeu). Dois dedos: pinça.
-    const dedos = new Map();
-    let arrastou = false, origem, pinca;
-    const distancia = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-    cena.addEventListener('pointerdown', e => {
-      try { cena.setPointerCapture(e.pointerId); } catch { /* ponteiro já liberado */ }
-      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dedos.size === 1) { arrastou = false; origem = { x: e.clientX, y: e.clientY }; }
-      else { arrastou = true; pinca = distancia(); }
-    });
-    cena.addEventListener('pointermove', e => {
-      const antes = dedos.get(e.pointerId);
-      if (!antes) return;
-      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dedos.size === 2) {
-        const d = distancia(), [a, b] = [...dedos.values()];
-        const c = paraCena((a.x + b.x) / 2, (a.y + b.y) / 2);
-        zoom(d / pinca, c.x, c.y); pinca = d;
-        return;
-      }
-      if (Math.hypot(e.clientX - origem.x, e.clientY - origem.y) > 6) arrastou = true;
-      if (arrastou) {
-        const escala = vb.w / cena.getBoundingClientRect().width;
-        mover((antes.x - e.clientX) * escala, (antes.y - e.clientY) * escala);
-      }
-    });
-    const soltar = e => {
-      if (!dedos.has(e.pointerId)) return;
-      if (e.type === 'pointerup' && dedos.size === 1 && !arrastou) tocar(paraCena(e.clientX, e.clientY));
-      dedos.delete(e.pointerId);
-    };
-    cena.addEventListener('pointerup', soltar);
-    cena.addEventListener('pointercancel', soltar);
-
-    // --- Jogo ---
-    function circulo(g, classe, r) {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', g.x); c.setAttribute('cy', g.y); c.setAttribute('r', r);
-      c.setAttribute('class', classe);
-      c.setAttribute('vector-effect', 'non-scaling-stroke');
-      marcas.appendChild(c);
-      return c;
-    }
-    const tempo = () => {
-      const s = Math.floor(((fim || Date.now()) - inicio) / 1000);
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    };
-    function placar() {
-      const total = escondidos.filter(g => g.achado).length;
-      achados.textContent = total === escondidos.length
-        ? `Achou todos em ${tempo()} com ${erros} ${erros === 1 ? 'erro' : 'erros'}! 🎉`
-        : `${total} de ${escondidos.length} · Erros: ${erros} · ⏱ ${tempo()}`;
-      botaoDica.textContent = `💡 Dica (${dicas})`;
-      botaoDica.disabled = dicas === 0 || total === escondidos.length;
-      return total;
-    }
-    function recomecar() {
-      erros = 0; dicas = DICAS; inicio = Date.now(); fim = null;
-      marcas.innerHTML = '';
-      escondidos.forEach(g => g.achado = false);
-      verTudo(); placar();
-      clearInterval(relogio);
-      relogio = setInterval(placar, 1000);
-    }
-    function tocar(p) {
-      if (fim) return;
-      const g = escondidos.find(g => !g.achado && Math.hypot(g.x - p.x, g.y - p.y) <= g.r);
-      if (g) {
-        g.achado = true;
-        circulo(g, 'marca', g.r + 2);
-        if (escondidos.every(g => g.achado)) {
-          fim = Date.now(); clearInterval(relogio);
-          chuva('🐱', 30);
-        }
-      } else {
-        erros++;
-        const x = circulo(p, 'marca-erro', 6);
-        setTimeout(() => x.remove(), 700);
-      }
-      placar();
-    }
-    // A dica mostra só a região (não o lugar exato) de um gatinho que falta
-    botaoDica.onclick = () => {
-      const faltam = escondidos.filter(g => !g.achado);
-      if (!faltam.length || !dicas || marcas.querySelector('.marca-dica')) return;
-      const g = faltam[Math.floor(Math.random() * faltam.length)];
-      const ang = Math.random() * Math.PI * 2;
-      dicas--; verTudo(); placar();
-      const d = circulo({ x: g.x + Math.cos(ang) * 18, y: g.y + Math.sin(ang) * 18 }, 'marca-dica', 45);
-      setTimeout(() => d.remove(), 2500);
-    };
-    document.getElementById('recomecar').onclick = recomecar;
-    recomecar();
-
-    // Jogo da memória
-    const tabuleiro = document.getElementById('tabuleiro');
-    const info = document.getElementById('info');
-    const faces = ['🐱', '🐟', '🎀', '🍓', '🌸', '⭐'];
-    let abertas, jogadas, pares;
-    function iniciar() {
-      abertas = []; jogadas = 0; pares = 0;
-      info.textContent = 'Jogadas: 0';
-      tabuleiro.innerHTML = '';
-      [...faces, ...faces].sort(() => Math.random() - 0.5).forEach(f => {
-        const c = document.createElement('button');
-        c.className = 'carta'; c.dataset.face = f; c.setAttribute('aria-label', 'carta virada');
-        c.onclick = () => virar(c);
-        tabuleiro.appendChild(c);
-      });
-    }
-    function virar(c) {
-      if (abertas.length === 2 || c.classList.contains('aberta') || c.classList.contains('par')) return;
-      c.classList.add('aberta'); c.textContent = c.dataset.face; abertas.push(c);
-      if (abertas.length < 2) return;
-      jogadas++; info.textContent = 'Jogadas: ' + jogadas;
-      const [a, b] = abertas;
-      if (a.dataset.face === b.dataset.face) {
-        a.classList.add('par'); b.classList.add('par'); abertas = []; pares++;
-        if (pares === faces.length) info.textContent = 'Você ganhou em ' + jogadas + ' jogadas!';
-      } else {
-        setTimeout(() => {
-          [a, b].forEach(x => { x.classList.remove('aberta'); x.textContent = ''; });
-          abertas = [];
-        }, 800);
-      }
-    }
-    document.getElementById('reiniciar').onclick = iniciar;
-    iniciar();
   }
 };
 

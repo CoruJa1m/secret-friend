@@ -47,13 +47,7 @@ h1{font-size:2rem;font-weight:500;margin:0 0 6px;text-align:center}
 
 
 .saida{text-align:center;font-size:1.6rem;min-height:2.4rem;margin:16px 0}
-input[type=date]{font:inherit;padding:8px 12px;border:2px solid var(--rosa2);border-radius:12px;color:var(--texto)}
 
-
-.carta{aspect-ratio:1;font-size:2rem;background:var(--rosa3);border:0;border-radius:16px;cursor:pointer;color:#fff}
-
-
-.carta.aberta,.carta.par{background:#fff;border:2px solid var(--rosa2)}
 details.card{text-align:left}summary{cursor:pointer;font-weight:500}
 
 
@@ -78,6 +72,7 @@ details.card{text-align:left}summary{cursor:pointer;font-weight:500}
 .revelacao{font-size:2.2rem;font-weight:500;margin:6px 0;animation:surgir .6s ease-out}
 .emoji-grande{font-size:4rem;line-height:1.2;margin-top:8px;animation:surgir .6s ease-out}
 .resultado details{margin-top:14px;text-align:left}
+.resultado a.btn,.resultado .btn:disabled{margin-top:14px}
 .gato-res{display:block;margin:10px auto 0;filter:drop-shadow(0 2px 3px rgba(114,36,62,.35));animation:surgir .6s ease-out}
 .pulsar{animation:pulsar 1s ease-in-out infinite}
 @keyframes surgir{from{transform:scale(.5);opacity:0}}
@@ -98,19 +93,18 @@ details.card{text-align:left}summary{cursor:pointer;font-weight:500}
 .barras{width:70px;height:44px;background:repeating-linear-gradient(90deg,var(--texto) 0 2px,transparent 2px 4px,var(--texto) 4px 7px,transparent 7px 9px)}
 @media(max-width:480px){.ingresso{flex-direction:column}.ing-canhoto{width:auto;border-left:0;border-top:3px dashed var(--rosa3);flex-direction:row}}
 
-#tabuleiro{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-/* Ache os gatinhos */
-.cena{position:relative;border:2px solid var(--rosa2);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(153,53,86,.15)}
-.cena svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.cena svg.ampliada{cursor:grab}.cena svg.ampliada:active{cursor:grabbing}
-.zoom{display:flex;gap:6px}
-.zoom button{width:42px;height:42px;border-radius:50%;border:2px solid var(--rosa2);background:rgba(255,255,255,.92);color:var(--texto);font:500 1.2rem 'Fredoka',sans-serif;cursor:pointer;line-height:1}
-.zoom button:hover{border-color:var(--rosa3)}
 .btn:disabled{opacity:.5;cursor:default}
-.marca,.marca-erro,.marca-dica{fill:none;pointer-events:none;transform-box:fill-box;transform-origin:center}
-.marca{stroke:var(--rosa4);stroke-width:3;animation:surgir .4s ease-out}
-.marca-erro{stroke:#D9534F;stroke-width:2.5;animation:sumir .7s ease-out forwards}
-.marca-dica{stroke:#E0A800;stroke-width:3;stroke-dasharray:6 5;animation:pulsar .5s ease-in-out infinite}
-@keyframes sumir{to{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.revelacao,.emoji-grande,.gato-res,.ingresso,.pulsar{animation:none}}
+
+/* Carta para baixar (index) */
+.carta-download{margin-top:20px;padding:20px 16px}
+.carta-download h3{margin-bottom:12px}
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+
+/* Curiosidades de jogos */
+.jogo-card{padding:0 0 20px;overflow:hidden}
+.jogo-card h2{font-weight:500;margin:14px 0 2px}
+.capa{display:block;width:100%;aspect-ratio:460/215;object-fit:cover;background:var(--rosa1)}
+.jogo-card .fatos{padding:0 20px 0 42px}
+.fatos{text-align:left;margin:16px 0 0;padding-left:22px;display:grid;gap:10px;line-height:1.45}
+.fatos li::marker{color:var(--rosa3);font-weight:500}
