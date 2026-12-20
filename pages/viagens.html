@@ -11,21 +11,17 @@
 <a class="voltar" href="index.html">← Início</a>
 <main>
 <h1>Viagens</h1>
-<p class="sub">Escolha um continente</p>
+<p class="sub">Clica num país</p>
+<div id="lista-paises">
 <div class="linha">
 <button class="btn suave ativo" data-filtro="todos">Todos</button>
 <button class="btn suave" data-filtro="america">América</button>
 <button class="btn suave" data-filtro="europa">Europa</button>
 <button class="btn suave" data-filtro="asia">Ásia</button>
 </div>
-<div class="grid">
-<div class="card" data-cont="america"><h3>Fernando de Noronha</h3><p>Praias e mergulho</p></div>
-<div class="card" data-cont="america"><h3>Bariloche</h3><p>Neve e chocolate</p></div>
-<div class="card" data-cont="europa"><h3>Paris</h3><p>Museus e cafés</p></div>
-<div class="card" data-cont="europa"><h3>Lisboa</h3><p>Bondes e pastéis</p></div>
-<div class="card" data-cont="asia"><h3>Tóquio</h3><p>Gatos nos cafés</p></div>
-<div class="card" data-cont="asia"><h3>Bali</h3><p>Templos e arrozais</p></div>
+<div class="grid" id="paises"></div>
 </div>
+<div id="pais" hidden></div>
 </main>
 <script src="../src/script.js"></script>
 </body>

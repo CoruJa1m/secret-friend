@@ -108,3 +108,16 @@ a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .jogo-card .fatos{padding:0 20px 0 42px}
 .fatos{text-align:left;margin:16px 0 0;padding-left:22px;display:grid;gap:10px;line-height:1.45}
 .fatos li::marker{color:var(--rosa3);font-weight:500}
+
+/* Viagens */
+button.card.pais{font:inherit;cursor:pointer;width:100%;transition:transform .15s}
+button.card.pais:hover,button.card.pais:focus-visible{transform:translateY(-3px);border-color:var(--rosa3)}
+button.card[hidden]{display:none}
+.pais-card{padding:20px 18px;animation:surgir .5s ease-out}
+.pais-card h2{font-weight:500;margin:0 0 2px}
+.lugares{display:grid;gap:12px;margin-top:16px;text-align:left}
+.lugar{background:var(--rosa1);border-radius:14px;padding:12px 14px}
+.lugar h3{margin:0;font-weight:500}
+.lugar span{font-size:.85rem;color:var(--rosa4)}
+.lugar p{margin:6px 0 0;font-size:.95rem;line-height:1.45;color:var(--texto)}
+@media(prefers-reduced-motion:reduce){button.card.pais{transition:none}.pais-card{animation:none}}

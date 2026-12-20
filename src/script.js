@@ -103,7 +103,7 @@ const paginas = {
         html: `<p class="contador">Seu amor secreto é...</p>
           <h2 class="revelacao">Renan Bolsonaro</h2>
           <p class="saida">100% de compatibilidade</p>
-          <p>Todas as respostas levaram ao mesmo lugar. Pode refazer quantas vezes quiser: o resultado vai ser o mesmo.</p>
+          <p>Pode refazer, vai dar ele de novo kkkkk</p>
           <a class="btn" href="${ARQUIVOS.edits}" target="_blank" rel="noopener">Ver Momentos</a><br>`,
         depois: () => chuva('💗')
       })
@@ -113,14 +113,14 @@ const paginas = {
   culinaria() {
     // Cada comida tem 3 características; vence a que bater com mais respostas
     const comidas = [
-      { nome: 'Feijoada', emoji: '🍲', tags: ['salgado', 'quente', 'caprichado'], texto: 'Bem servida, quentinha e com tudo que tem direito: arroz, couve, farofa e laranja.' },
-      { nome: 'Pão de queijo', emoji: '🧀', tags: ['salgado', 'quente', 'leve'], texto: 'Saindo do forno, crocante por fora e puxa-puxa por dentro. Perfeito com um cafezinho.' },
-      { nome: 'Salpicão', emoji: '🥗', tags: ['salgado', 'gelado', 'caprichado'], texto: 'Frango desfiado, legumes, maionese e muita batata palha por cima. Geladinho e caprichado.' },
-      { nome: 'Sanduíche natural', emoji: '🥪', tags: ['salgado', 'gelado', 'leve'], texto: 'Pão macio, frango com cenoura e requeijão. Leve, fresquinho e prático.' },
-      { nome: 'Bolo de cenoura com chocolate', emoji: '🍰', tags: ['doce', 'quente', 'caprichado'], texto: 'Fofinho, morno e com aquela cobertura de chocolate que escorre. Café da tarde completo.' },
-      { nome: 'Brigadeiro de colher', emoji: '🍫', tags: ['doce', 'quente', 'leve'], texto: 'Direto da panela, ainda quentinho, de colher mesmo. Sem culpa nenhuma.' },
-      { nome: 'Pudim de leite', emoji: '🍮', tags: ['doce', 'gelado', 'caprichado'], texto: 'Lisinho, geladinho e com bastante calda de caramelo. Clássico de almoço de domingo.' },
-      { nome: 'Açaí na tigela', emoji: '🍇', tags: ['doce', 'gelado', 'leve'], texto: 'Bem gelado, com banana, granola e leite condensado. Refrescante do jeito que você quer.' }
+      { nome: 'Feijoada', emoji: '🍲', tags: ['salgado', 'quente', 'caprichado'], texto: 'Com arroz, couve, farofa e laranja. Depois é só cochilar.' },
+      { nome: 'Pão de queijo', emoji: '🧀', tags: ['salgado', 'quente', 'leve'], texto: 'Quentinho, saindo do forno, com um café.' },
+      { nome: 'Salpicão', emoji: '🥗', tags: ['salgado', 'gelado', 'caprichado'], texto: 'Com muita batata palha por cima, senão não vale.' },
+      { nome: 'Sanduíche natural', emoji: '🥪', tags: ['salgado', 'gelado', 'leve'], texto: 'Frango, cenoura e requeijão. Simples e resolve.' },
+      { nome: 'Bolo de cenoura com chocolate', emoji: '🍰', tags: ['doce', 'quente', 'caprichado'], texto: 'Com a cobertura de chocolate escorrendo.' },
+      { nome: 'Brigadeiro de colher', emoji: '🍫', tags: ['doce', 'quente', 'leve'], texto: 'Direto da panela mesmo.' },
+      { nome: 'Pudim de leite', emoji: '🍮', tags: ['doce', 'gelado', 'caprichado'], texto: 'Geladinho e com MUITA calda.' },
+      { nome: 'Açaí na tigela', emoji: '🍇', tags: ['doce', 'gelado', 'leve'], texto: 'Com banana, granola e leite condensado até transbordar.' }
     ];
     quiz({
       carregando: 'Escolhendo...',
@@ -182,62 +182,52 @@ const paginas = {
       {
         nome: 'Hollow Knight', img: capa(367520), ficha: 'Team Cherry · 2017',
         fatos: [
-          'Foi feito por um estúdio minúsculo de Adelaide, na Austrália: a Team Cherry tinha só três pessoas no núcleo da equipe.',
-          'Ele nasceu de um protótipo feito numa game jam, chamado Hungry Knight.',
-          'O desenvolvimento foi bancado por um Kickstarter em 2014, que pedia cerca de 35 mil dólares australianos.',
-          'Os personagens não falam nenhuma língua de verdade: as vozes são uma língua inventada, cheia de sons e resmungos.',
-          'A trilha sonora é do compositor Christopher Larkin, que também fez a de Silksong.',
-          'Silksong começou como uma DLC com a Hornet de protagonista, cresceu tanto que virou um jogo inteiro e só saiu em setembro de 2025.'
+          'Foi feito por basicamente 3 pessoas, num estúdio minúsculo da Austrália.',
+          'Começou como um joguinho de game jam chamado Hungry Knight.',
+          'Os bichinhos não falam língua nenhuma, é tudo resmungo inventado.',
+          'Silksong era pra ser só uma DLC da Hornet, virou um jogo inteiro e só saiu em 2025, depois de anos de gente esperando.'
         ]
       },
       {
         nome: 'Bloons TD 6', img: capa(960090), ficha: 'Ninja Kiwi · 2018',
         fatos: [
-          'A Ninja Kiwi é da Nova Zelândia, e "kiwi" é o apelido dos neozelandeses.',
-          'O primeiro Bloons, de 2007, nem era tower defense: era um jogo de mirar e jogar dardos nos balões.',
-          'MOAB é sigla de "Massive Ornary Air Blimp", e o BAD é o "Big Airship of Doom".',
-          'Os heróis, como o Quincy, foram uma das grandes novidades do BTD6 em relação aos jogos anteriores.',
-          'A série toda gira em torno de macacos estourando balões, uma ideia que já tem mais de 15 anos.'
+          'O primeiro Bloons nem era tower defense, era só jogar dardo nos balões.',
+          'MOAB quer dizer "Massive Ornary Air Blimp". É sério.',
+          'A empresa é da Nova Zelândia, por isso o "Kiwi" no nome.'
         ]
       },
       {
         nome: 'Lethal Company', img: capa(1966720), ficha: 'Zeekerss · 2023',
         fatos: [
-          'Foi feito praticamente por uma pessoa só, o desenvolvedor conhecido como Zeekerss.',
-          'Saiu em acesso antecipado em outubro de 2023 e vendeu milhões de cópias em poucos meses, quase sem marketing.',
-          'O chat de voz por proximidade é um dos segredos do sucesso: quando um amigo morre, você para de ouvir ele.',
-          'O visual meio "PS1" é proposital e ajuda a deixar tudo mais assustador.',
-          'O Hoarding Bug virou meme com o seu "Yippee!" e acabou ficando querido pela comunidade, mesmo sendo um monstro.'
+          'Foi feito praticamente por uma pessoa só, o Zeekerss.',
+          'O chat de voz é por proximidade: se seu amigo morre longe, você só para de ouvir ele.',
+          'O Hoarding Bug virou o queridinho de todo mundo por causa do "Yippee!", mesmo sendo um monstro.'
         ]
       },
       {
         nome: 'DEVOUR', img: capa(1274570), ficha: 'Straight Back Games · 2021',
         fatos: [
-          'É um terror cooperativo para até 4 pessoas, em que vocês são membros de uma seita tentando deter o líder possuído.',
-          'No primeiro mapa, a Fazenda, a vilã é a Anna, possuída pelo demônio Azazel.',
-          'Para vencer, é preciso queimar bodes num altar enquanto a Anna fica cada vez mais rápida e agressiva.',
-          'Ficou famoso por causa de streamers e youtubers jogando com os amigos e gritando juntos.'
+          'Até 4 pessoas tentando parar a Anna, que tá possuída.',
+          'Pra ganhar tem que queimar os bodes no altar enquanto ela fica cada vez mais rápida.',
+          'Ficou famoso por causa de youtuber jogando com os amigos e gritando.'
         ]
       },
       {
         nome: 'Life is Strange', img: capa(319630), ficha: 'Dontnod · 2015',
         fatos: [
-          'Foi feito pela Dontnod, um estúdio de Paris, e publicado pela Square Enix.',
-          'Saiu em 5 episódios ao longo de 2015, como uma série de TV.',
-          'A borboleta azul do começo é uma referência ao "efeito borboleta": pequenas escolhas, grandes consequências.',
-          'A história se passa em Arcadia Bay, uma cidadezinha fictícia do Oregon, nos Estados Unidos.',
-          'A música "Obstacles", da banda francesa Syd Matters, virou praticamente o hino do jogo.'
+          'Saiu em 5 episódios, tipo série.',
+          'A borboleta azul do começo é por causa do "efeito borboleta".',
+          'Arcadia Bay não existe, é uma cidade inventada.',
+          '"Obstacles", do Syd Matters, é A música do jogo.'
         ]
       },
       {
         nome: 'Detroit: Become Human', img: capa(1222140), ficha: 'Quantic Dream · 2018',
         fatos: [
-          'Tudo começou com "Kara", uma demo técnica de 2012, e a mesma atriz, Valorie Curry, voltou para interpretar a Kara no jogo.',
-          'A história se passa em Detroit, no ano de 2038.',
-          'Segundo o estúdio, o roteiro passou de 2 mil páginas, por causa de todas as ramificações.',
-          'Os fluxogramas no fim de cada capítulo mostram tudo o que poderia ter acontecido com outras escolhas.',
-          'A Chloe, a androide do menu principal, reage ao seu progresso e, no fim, pode pedir para ser libertada.',
-          'Foi exclusivo de PlayStation 4 no lançamento e só chegou ao PC no fim de 2019.'
+          'Começou com uma demo de 2012 chamada "Kara", e a mesma atriz voltou pra fazer a Kara no jogo.',
+          'Se passa em 2038.',
+          'Aquele fluxograma no fim de cada capítulo mostra tudo o que você deixou passar.',
+          'A Chloe do menu vai reagindo ao que você faz, e no final pode pedir pra ir embora.'
         ]
       }
     ];
@@ -275,10 +265,122 @@ const paginas = {
   },
 
   viagens() {
+    // Cada lugar é [nome, onde fica, por que é legal]
+    const paises = [
+      {
+        nome: 'Brasil', cont: 'america', resumo: 'Praias, dunas e cachoeiras',
+        lugares: [
+          ['Fernando de Noronha', 'Pernambuco', 'Mergulhar com tartaruga. Só isso já vale.'],
+          ['Lençóis Maranhenses', 'Maranhão', 'Duna branca com lagoa azul no meio, parece mentira.'],
+          ['Foz do Iguaçu', 'Paraná', 'As Cataratas. Leva capa de chuva, você vai sair molhada.'],
+          ['Bonito', 'Mato Grosso do Sul', 'Rio tão transparente que parece aquário.'],
+          ['Gramado', 'Rio Grande do Sul', 'Chocolate, friozinho e tudo iluminado no Natal.']
+        ]
+      },
+      {
+        nome: 'Argentina', cont: 'america', resumo: 'Neve, geleiras e tango',
+        lugares: [
+          ['Bariloche', 'Patagônia', 'Neve e loja de chocolate uma do lado da outra.'],
+          ['Perito Moreno', 'El Calafate', 'Uma geleira gigante que de vez em quando solta um pedação na água.'],
+          ['Ushuaia', 'Terra do Fogo', 'A cidade do "fim do mundo".'],
+          ['Caminito', 'Buenos Aires', 'Casinha colorida e gente dançando tango na rua.']
+        ]
+      },
+      {
+        nome: 'Estados Unidos', cont: 'america', resumo: 'Parques, cidades e cânions',
+        lugares: [
+          ['Nova York', 'Nova York', 'Times Square de noite e piquenique no Central Park.'],
+          ['Orlando', 'Flórida', 'Disney. Precisa falar mais?'],
+          ['Grand Canyon', 'Arizona', 'Não cabe na foto, tem que ver pessoalmente.'],
+          ['San Francisco', 'Califórnia', 'Golden Gate e bondinho subindo ladeira.']
+        ]
+      },
+      {
+        nome: 'França', cont: 'europa', resumo: 'Museus, cafés e lavanda',
+        lugares: [
+          ['Torre Eiffel', 'Paris', 'De noite ela pisca. Fica esperando que vale.'],
+          ['Montmartre', 'Paris', 'Morrinho com igreja e pintor fazendo retrato na praça.'],
+          ['Louvre', 'Paris', 'A Mona Lisa é pequenininha, já vai sabendo.'],
+          ['Provença', 'Sul da França', 'Campo de lavanda roxo até onde dá pra ver.']
+        ]
+      },
+      {
+        nome: 'Portugal', cont: 'europa', resumo: 'Bondes, pastéis e praias',
+        lugares: [
+          ['Bonde 28', 'Lisboa', 'Bondinho amarelo antigo subindo e descendo ladeira.'],
+          ['Pastéis de Belém', 'Lisboa', 'Pastel de nata do original. Tem fila, mas vale.'],
+          ['Palácio da Pena', 'Sintra', 'Palácio colorido que parece de desenho.'],
+          ['Livraria Lello', 'Porto', 'A livraria da escada vermelha.']
+        ]
+      },
+      {
+        nome: 'Itália', cont: 'europa', resumo: 'Massa, gelato e história',
+        lugares: [
+          ['Coliseu', 'Roma', 'Quase 2 mil anos e continua lá.'],
+          ['Fontana di Trevi', 'Roma', 'Joga a moeda de costas que você volta pra Roma.'],
+          ['Veneza', 'Vêneto', 'Cidade sem carro, tudo é de barco.'],
+          ['Positano', 'Costa Amalfitana', 'Casinha colorida pendurada em cima do mar.']
+        ]
+      },
+      {
+        nome: 'Japão', cont: 'asia', resumo: 'Templos, cervos e gatos',
+        lugares: [
+          ['Café de gatos', 'Tóquio', 'Café com gato andando em cima da mesa. Seu lugar.'],
+          ['Shibuya', 'Tóquio', 'O sinal abre e atravessa todo mundo ao mesmo tempo.'],
+          ['Fushimi Inari', 'Kyoto', 'Mil portões laranja morro acima.'],
+          ['Nara', 'Nara', 'Os cervos fazem reverência pra ganhar biscoito.']
+        ]
+      },
+      {
+        nome: 'Coreia do Sul', cont: 'asia', resumo: 'Palácios, skincare e ilhas',
+        lugares: [
+          ['Gyeongbokgung', 'Seul', 'Palácio. Se for de hanbok, entra de graça.'],
+          ['Myeongdong', 'Seul', 'Skincare e comida de rua até cansar.'],
+          ['N Seoul Tower', 'Seul', 'Aquela torre dos cadeados de casal.'],
+          ['Jeju', 'Ilha de Jeju', 'Praia, cachoeira e tangerina.']
+        ]
+      },
+      {
+        nome: 'Indonésia', cont: 'asia', resumo: 'Templos, arrozais e macacos',
+        lugares: [
+          ['Tegallalang', 'Bali', 'Arrozal verdinho com balanço pra tirar foto.'],
+          ['Floresta dos Macacos', 'Ubud, Bali', 'Segura o celular que eles roubam.'],
+          ['Tanah Lot', 'Bali', 'Um templo em cima de uma pedra no meio do mar.'],
+          ['Kelingking Beach', 'Nusa Penida', 'O penhasco com formato de dinossauro.']
+        ]
+      }
+    ];
+
+    const lista = document.getElementById('lista-paises');
+    const grade = document.getElementById('paises');
+    const caixa = document.getElementById('pais');
+
+    paises.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'card pais'; b.dataset.cont = p.cont;
+      b.innerHTML = `<h3>${p.nome}</h3><p>${p.resumo}</p>`;
+      b.onclick = () => abrir(p);
+      grade.appendChild(b);
+    });
+
+    function abrir(p) {
+      lista.hidden = true; caixa.hidden = false;
+      caixa.innerHTML = `<div class="linha"><button class="btn suave" id="outros">← Outros países</button></div>
+        <div class="card pais-card">
+          <h2>${p.nome}</h2>
+          <p class="contador">Lugares pra ir</p>
+          <div class="lugares">${p.lugares.map(([nome, onde, texto]) => `
+            <div class="lugar"><h3>${nome}</h3><span>${onde}</span><p>${texto}</p></div>`).join('')}
+          </div>
+        </div>`;
+      document.getElementById('outros').onclick = () => { caixa.hidden = true; lista.hidden = false; };
+      window.scrollTo(0, 0);
+    }
+
     const botoes = document.querySelectorAll('[data-filtro]');
     botoes.forEach(b => b.onclick = () => {
       botoes.forEach(x => x.classList.toggle('ativo', x === b));
-      document.querySelectorAll('[data-cont]').forEach(c => {
+      grade.querySelectorAll('[data-cont]').forEach(c => {
         c.hidden = b.dataset.filtro !== 'todos' && c.dataset.cont !== b.dataset.filtro;
       });
     });
