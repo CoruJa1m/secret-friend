@@ -29,8 +29,8 @@ document.body.insertAdjacentHTML('afterbegin', simbolos
 // Arquivos e links do presente: troque aqui quando estiverem prontos
 const ARQUIVOS = {
   comidas: '../assets/comidas-do-brasil.pdf',
-  edits: '../assets/edits.zip',
-  canva: '' // cole aqui o link da página do Canva para pintar gatos
+  edits: 'https://canva.link/3cu7o8xy2a8y4tb',
+  canva: 'https://canva.link/3e50r41rjwm6pwq' // cole aqui o link da página do Canva para pintar gatos
 };
 
 // Faz cair vários emojis do topo da tela
@@ -101,10 +101,10 @@ const paginas = {
       ],
       resultado: () => ({
         html: `<p class="contador">Seu amor secreto é...</p>
-          <h2 class="revelacao">Eduardo Bolsonaro</h2>
+          <h2 class="revelacao">Renan Bolsonaro</h2>
           <p class="saida">100% de compatibilidade</p>
           <p>Todas as respostas levaram ao mesmo lugar. Pode refazer quantas vezes quiser: o resultado vai ser o mesmo.</p>
-          <a class="btn" href="${ARQUIVOS.edits}" download>Baixar os edits</a><br>`,
+          <a class="btn" href="${ARQUIVOS.edits}" target="_blank" rel="noopener">Ver Momentos</a><br>`,
         depois: () => chuva('💗')
       })
     });
